@@ -1,0 +1,49 @@
+{
+  "note": "Phase 2 batch categories and Appendix II-V mapping. para_prefix is the running chapter number used for renumbering (2.1, 2.2 ...). VERIFY prefixes against the CARR 2026 contents page before official use - they are configuration, not statutory fact.",
+  "categories": {
+    "PRIs_GPUs": {
+      "label": "Part I-A - Gram Panchayats",
+      "appendix": "II",
+      "para_prefix": "2",
+      "verify_prefix": true,
+      "file_patterns": ["gpu", "gram_panchayat", "gram-panchayat", "pri_gpu"]
+    },
+    "PRIs_ZPs": {
+      "label": "Part I-B - Zilla Panchayats",
+      "appendix": "III",
+      "para_prefix": "3",
+      "verify_prefix": true,
+      "file_patterns": ["zp", "zilla"]
+    },
+    "ULBs_NPs": {
+      "label": "Part II-A - Nagar Panchayats",
+      "appendix": "IV",
+      "para_prefix": "6",
+      "verify_prefix": true,
+      "file_patterns": ["np", "nagar"]
+    },
+    "ULBs_MC": {
+      "label": "Part II-A - Municipal Councils",
+      "appendix": "IV",
+      "para_prefix": "7",
+      "verify_prefix": true,
+      "file_patterns": ["mc", "municipal_council", "municipal-council"]
+    },
+    "ULBs_GMC": {
+      "label": "Part II-B - Gangtok Municipal Corporation",
+      "appendix": "V",
+      "para_prefix": "8",
+      "verify_prefix": true,
+      "file_patterns": ["gmc", "gangtok"]
+    }
+  },
+  "body_type_to_appendix": {
+    "GPU": "II",
+    "ZP": "III",
+    "NP": "IV",
+    "MC": "IV",
+    "GMC": "V"
+  },
+  "high_severity_threshold_rupees": 5000000,
+  "action_matrix_owners": ["RDD", "UDD", "DLFA"]
+}

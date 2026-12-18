@@ -1,0 +1,63 @@
+{
+  "report_financial_year": "2025-26",
+  "note": "Checkpoint 1 lock table. Entries with verify=true MUST be confirmed by the user before official issue - the pipeline flags variant/missing years as [VERIFY RULE YEAR] and never silently rewrites a law year.",
+  "rules": [
+    {
+      "key": "sfr",
+      "label": "Sikkim Financial Rules",
+      "short": "SFR",
+      "canonical_year": 2025,
+      "verify": true,
+      "note": "Drive 'SFR 2025' folder holds Gazette No. 66 dated 01 Aug 2025, supporting SFR 2025 as the current book for FY 2025-26. CARR 2026 mixed SFR 1979 and SFR 2025; confirm transitional applicability (transactions before 01 Aug 2025) with the Finance Department at Checkpoint 1."
+    },
+    {
+      "key": "slfa_act",
+      "label": "Sikkim Local Fund Audit Act",
+      "short": "SLFA Act",
+      "canonical_year": 2012,
+      "verify": false,
+      "note": "Statutory basis cited on the cover (Section 19)."
+    },
+    {
+      "key": "panchayat_act",
+      "label": "Sikkim Panchayat Act",
+      "short": "Sikkim Panchayat Act",
+      "canonical_year": 1993,
+      "verify": false,
+      "note": ""
+    },
+    {
+      "key": "panchayat_financial_rules",
+      "label": "Sikkim Panchayat (Financial) Rules",
+      "short": "SPFR",
+      "canonical_year": 2003,
+      "verify": true,
+      "note": "Drive 'Local Bodies' folder: 'Sikkim Gram Panchayat (Financial) Rules, 2003'. CARR 2026 printed this variously as 2001 / 2003 / 2004 - the 2001/2004 years belong to the distinct Zilla Panchayat rules (next entry). Confirm at Checkpoint 1."
+    },
+    {
+      "key": "zilla_financial_rules",
+      "label": "Sikkim Zilla Panchayat (Financial) Rules",
+      "short": "SZFR",
+      "canonical_year": 2001,
+      "verify": true,
+      "note": "Drive 'Local Bodies' folder: 'Sikkim Zilla Panchayat (Financial) Rules, 2001' plus 'Amendment Rules, 2004'. Distinct from the Gram Panchayat (Financial) Rules, 2003 - do not interchange years between them."
+    },
+    {
+      "key": "municipalities_act",
+      "label": "Sikkim Municipalities Act",
+      "short": "Sikkim Municipalities Act",
+      "canonical_year": 2007,
+      "verify": false,
+      "note": ""
+    },
+    {
+      "key": "cgst_act",
+      "label": "Central Goods and Services Tax Act",
+      "short": "CGST Act",
+      "canonical_year": 2017,
+      "verify": false,
+      "note": "Cited short as CGST Act in the skill rule list."
+    }
+  ],
+  "auto_replacements": {}
+}
