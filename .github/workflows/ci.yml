@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Byte-compile all sources
+        run: python -m compileall -q acar_consolidator tests run_demo.py
+
+      - name: Check changelog present
+        run: |
+          test -f CHANGELOG.md
+          grep -q "^## \[Unreleased\]" CHANGELOG.md
+
+      - name: Run test suite (19 tests, synthetic fixtures)
+        run: python -m unittest discover -s tests -v

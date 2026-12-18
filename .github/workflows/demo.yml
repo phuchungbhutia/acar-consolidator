@@ -1,0 +1,66 @@
+name: Demo run (on demand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Optional label for this demo run"
+        required: false
+        default: "demo"
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate synthetic demo inputs and template
+        run: |
+          python -m acar_consolidator make-samples --out-dir inputs
+          python -m acar_consolidator make-template --out-dir templates
+
+      - name: Run full pipeline on demo inputs (Phases 0-4)
+        run: |
+          python -m acar_consolidator all \
+            inputs/CARR_2026_SAMPLE.pdf \
+            inputs/team_reports \
+            inputs/financial_demo.xlsx \
+            --auditonline inputs/auditonline_demo.csv \
+            --work-dir work \
+            --template-docx templates/ACAR_2027_Template.docx \
+            --yes
+
+      - name: Verify outputs exist
+        run: |
+          test -f work/output/ACAR_2027_MASTER.md
+          test -f work/output/ACAR_2027.docx
+          test -f work/charts/dashboard_utilization_bw.png
+          test -f work/charts/generate_charts.py
+          ls -la work/output work/charts
+
+      - name: Upload demo artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acar-2027-demo-${{ github.run_number }}
+          path: |
+            work/output/ACAR_2027_MASTER.md
+            work/output/ACAR_2027.docx
+            work/charts/dashboard_utilization_bw.png
+            work/charts/generate_charts.py
+            work/charts/charts_data.csv
+            work/drafts/
+            work/phase3/
+          if-no-files-found: warn
+          retention-days: 14
