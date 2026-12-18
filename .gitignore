@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets / local config
+.env
+
+# Generated pipeline outputs (regenerate with: python run_demo.py)
+output/
+drafts/
+charts/
+work/
+
+# Generated Word templates (regenerate with: make-template)
+templates/*.docx
+templates/*.dotx
+!templates/.gitkeep
+
+# Inputs are supplied locally (Drive downloads, real FY inputs, demo samples)
+inputs/*
+!inputs/.gitkeep
+
+# Logs / scratch
+*.log
+tests_out.txt
